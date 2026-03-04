@@ -1,0 +1,63 @@
+syntax = "proto3";
+
+package market_data;
+
+import "google/protobuf/timestamp.proto";
+
+service MarketDataService {
+  rpc GetQuote(QuoteRequest) returns (Quote);
+  rpc StreamQuotes(StreamQuotesRequest) returns (stream Quote);
+  rpc StreamTrades(StreamTradesRequest) returns (stream Trade);
+  rpc GetOrderBook(OrderBookRequest) returns (OrderBook);
+  rpc StreamOrderBook(OrderBookRequest) returns (stream OrderBook);
+}
+
+message QuoteRequest {
+  string symbol = 1;
+}
+
+message StreamQuotesRequest {
+  repeated string symbols = 1;
+}
+
+message StreamTradesRequest {
+  repeated string symbols = 1;
+}
+
+message OrderBookRequest {
+  string symbol = 1;
+  int32 depth = 2;
+}
+
+message Quote {
+  string symbol = 1;
+  double bid = 2;
+  double ask = 3;
+  double last = 4;
+  double volume = 5;
+  double change = 6;
+  double change_percent = 7;
+  google.protobuf.Timestamp timestamp = 8;
+}
+
+message Trade {
+  string id = 1;
+  string symbol = 2;
+  double price = 3;
+  double quantity = 4;
+  string side = 5;
+  google.protobuf.Timestamp timestamp = 6;
+}
+
+message PriceLevel {
+  double price = 1;
+  double quantity = 2;
+  int32 order_count = 3;
+}
+
+message OrderBook {
+  string symbol = 1;
+  repeated PriceLevel bids = 2;
+  repeated PriceLevel asks = 3;
+  google.protobuf.Timestamp timestamp = 4;
+}

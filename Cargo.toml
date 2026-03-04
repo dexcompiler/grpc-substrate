@@ -1,0 +1,10 @@
+[workspace]
+members = ["crates/proto", "crates/server", "crates/client"]
+resolver = "2"
+
+[workspace.dependencies]
+tonic = "0.12"
+prost = "0.13"
+prost-types = "0.13"
+tokio = { version = "1", features = ["full"] }
+tokio-stream = { version = "0.1", features = ["net"] }

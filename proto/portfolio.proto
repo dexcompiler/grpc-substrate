@@ -1,0 +1,50 @@
+syntax = "proto3";
+
+package portfolio;
+
+import "google/protobuf/timestamp.proto";
+
+service PortfolioService {
+  rpc GetPositions(GetPositionsRequest) returns (PositionsResponse);
+  rpc GetPosition(GetPositionRequest) returns (Position);
+  rpc GetPortfolioSummary(PortfolioSummaryRequest) returns (PortfolioSummary);
+}
+
+message GetPositionsRequest {
+  string account_id = 1;
+}
+
+message GetPositionRequest {
+  string account_id = 1;
+  string symbol = 2;
+}
+
+message PortfolioSummaryRequest {
+  string account_id = 1;
+}
+
+message Position {
+  string symbol = 1;
+  double quantity = 2;
+  double avg_price = 3;
+  double current_price = 4;
+  double market_value = 5;
+  double unrealized_pnl = 6;
+  double realized_pnl = 7;
+  google.protobuf.Timestamp updated_at = 8;
+}
+
+message PositionsResponse {
+  repeated Position positions = 1;
+}
+
+message PortfolioSummary {
+  string account_id = 1;
+  double total_market_value = 2;
+  double total_unrealized_pnl = 3;
+  double total_realized_pnl = 4;
+  double cash_balance = 5;
+  double total_equity = 6;
+  int32 positions_count = 7;
+  google.protobuf.Timestamp as_of = 8;
+}
